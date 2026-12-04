@@ -5,4 +5,6 @@ Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employ
 - `livrable1_donnees.ipynb` : description des données et de leurs types.
 - `HumanForYou.ipynb` : découverte, fusion, badgeuses, nettoyage (dont doublons cachés : 1470 employés copiés 3 fois) et biais identifiés.
 
-Les CSV du sujet vont dans `data/` (ignoré par git).
+Les CSV du sujet et `in_out_time.zip` (badgeuses) sont à la racine ; `HumanForYou.ipynb` décompresse le zip dans `data/` (ignoré par git).
+
+Autres fichiers : `Sujet_projet.htm` (page du sujet), `Note.txt` (notes du suivi avec la prof), PDF des lignes directrices éthiques de l'UE (base du livrable éthique).
