@@ -22,7 +22,7 @@ Reponse -> tous utile ? moyenne lisse trop par exemple, une autre ex variable nb
 
 Reponse -> comment s'assurere que sortie modele avc variable sensible n'est pas biaisé ( impossible ?). Meme siça n'a pas influencé instant x, futur ? traiter age autre maniere (categorie) modele ethique prendre modele existant
 
-Précision -> Choix libre, mais voulons-nous utiliser ces données d'un point de vue éthique ? L'âge brut n'est pas possible ; en tranches c'est mieux. Reste à décider si l'algorithme doit trancher selon l'âge (plutôt non, vu la façon dont la prof l'a dit).
+Précision -> Choix libre, mais voulons-nous utiliser ces données d'un point de vue éthique ? L'âge brut n'est pas possible ; en tranches c'est mieux. Reste à décider si l'algorithme doit trancher selon l'âge (plutôt non).
 
 4) Combien d'algorithmes (une façon d'apprendre à prédire) comparer :
 	- Régression logistique : simple, rapide. Elle calcule un score à partir des variables (ex. « +2 ans sans promotion = plus de risque de partir »).
@@ -64,6 +64,8 @@ Précision -> Choix ouvert : décider quelle erreur on minimise en priorité et 
 9) Est ce que pour les truc comme work_life_balance quand 1 des 3 employé du groupe est à Nan, remplacé par la valeur d'un des 2 autres ?
 
 Reponse -> Pas trop fan
+
+10) Graphique savoi lesquels on a choisi
 
 Notes :
 - Faire congé, ferie, arêt maladie comment differencier

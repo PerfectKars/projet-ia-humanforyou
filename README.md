@@ -2,7 +2,7 @@
 
 Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employés (attrition).
 
-- `HumanForYou.ipynb` : description des fichiers et des types de variables, découverte, fusion, badgeuses (6 indicateurs dont nombre de jours au-delà de 8 h), nettoyage (dont doublons cachés : 1470 employés copiés 3 fois) et biais identifiés.
+- `HumanForYou.ipynb` : description des fichiers et des types de variables, découverte, fusion, badgeuses (6 indicateurs dont nombre de jours au-delà de 8 h), nettoyage (dont doublons cachés : 1470 employés copiés 3 fois), biais identifiés, puis modélisation (régression logistique et arbre de décision, audit d'équité, facteurs de départ et score par employé). Nécessite `pandas`, `matplotlib` et `scikit-learn`.
 
 ## Dossiers
 
