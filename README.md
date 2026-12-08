@@ -4,6 +4,7 @@ Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employ
 
 - `HumanForYou.ipynb` : description des fichiers et des types de variables, découverte, fusion, badgeuses (6 indicateurs dont nombre de jours au-delà de 8 h), nettoyage (dont doublons cachés : 1470 employés copiés 3 fois) et biais identifiés.
 
-Les CSV du sujet et `in_out_time.zip` (badgeuses) sont à la racine ; `HumanForYou.ipynb` décompresse le zip dans `data/` (ignoré par git).
+## Dossiers
 
-Autres fichiers : `Sujet_projet.htm` (page du sujet), `Note.txt` (notes du suivi avec la prof), PDF des lignes directrices éthiques de l'UE (base du livrable éthique).
+- `data/` : les 3 CSV du sujet et `in_out_time.zip` (badgeuses). Le notebook décompresse le zip dans `data/badgeuses/` (ignoré par git).
+- `docs/` : `sujet.htm` (page du sujet), `notes_suivi.txt` (notes du suivi avec la prof), `questions_livrable1.md` (questions et réponses du premier point), `guide_ethique_UE.pdf` (base du livrable éthique).
