@@ -9,8 +9,7 @@ dans les matrices
 dire biais lors de la soutenance
 répondre à la problématique 
 0 mot technique dans le ppt
-max 10 pages, attention rédaction la m
-mettre le(a) directeur(rice)
+max 10 pages pour le livable éthique, attention à la rédaction 
 3 personne:
 -personne éthique 
 -directeur
@@ -19,3 +18,27 @@ mettre le(a) directeur(rice)
 pour avoir choisit ça 
 sinon on l’a implémenté mettre dans le jupi sinon dire qu’on pourrait on va le faire
 nietzsche et spinoza
+c'est inetressant de mettre model.coef_ pour montrer les coef du model
+
+c'est quoi hyperparamètre
+mettre tqdm pour voir la barre de chargement
+faire avec emeans par exemple (on fait avec kmeans mais emeans c'est mieux)
+comaprer d'autre modèle a d'autre , tester 1-2 autre modèe pour comparer, faire varier les hyperparamètres 
+
+
+
+
+nombre de fois ou il a dépasser les heures de travail pour les variables dans in out
+
+prendre que les variables au début avec les données brutes, mais après faut faire un choix lors de la prédectiions de données 
+
+prendre un exemple bibliographique voir apr exemple statute maiage a eu un impact ou pas et regarder s'il 
+
+
+données algo hyperparamètre 
+
+on va faire un modèle avce toute les infos 
+au moins 2 modèle en changeant les algos, et après 
+avoir la réflexions "tiens si je change ça , ça impact quoi,pourquoi faire ç ect" 
+
+qu'est ce qui influense sur les départs
