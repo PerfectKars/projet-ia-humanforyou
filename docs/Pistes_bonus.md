@@ -31,3 +31,66 @@ Uniquement des choses **non vues en workshop** (EDA, régression, descente de gr
 2. Puis les pistes **1** (elles changent la validité des résultats).
 3. Puis les **2** (éthique et « qu'est-ce qui influence »).
 4. Le reste selon le temps.
+
+## Mis de côté du notebook (à reprendre dans le livrable éthique)
+
+### Biais identifiés
+Points de vigilance repérés pendant la préparation (détaillés dans le document éthique).
+
+| Biais | Où | Explication | Ce qu'on fait |
+|---|---|---|---|
+| **Désirabilité sociale** | Enquête employés | Remplie au travail, devant le manager : les notes de satisfaction ont pu être embellies | Signalé ; proposition : enquêtes anonymes, sans le manager |
+| **Non-réponse** | Enquête employés | Facultative : ne pas répondre pourrait être un signe de mal-être | Vérifié : pas d'écart net (12 % contre 16 % de départs) → médiane justifiée |
+| **Subjectivité du manager** | `JobInvolvement`, `PerformanceRating` | Notes données par une seule personne : favoritisme, sévérité variable | Interprétées avec prudence |
+| **Mesure imparfaite** | Badgeuses | Le badge mesure la présence sur le site, pas le travail réel (pauses, télétravail, déplacements) | On parle de « présence », jamais de « travail » |
+| **Déséquilibre des classes** | Cible | 16 % de départs : un modèle tend à toujours prédire « reste » | Rappel, F1, AUC, découpage stratifié, pondération des classes |
+| **Variables sensibles et proxys** | `Gender`, `Age`, `MaritalStatus` | Risque de discrimination ; même retirées, d'autres variables les révèlent (ex. `TotalWorkingYears` ↔ `Age`) | Comparer les modèles avec et sans ; vérifier les performances par sous-groupe |
+| **Corrélation ≠ causalité** | Toute l'analyse | Un lien statistique ne prouve pas qu'une variable *provoque* le départ | Dire « est associé à », pas « provoque » |
+| **Prophétie autoréalisatrice** | Usage du modèle | Un employé étiqueté « à risque » pourrait être moins bien traité et finir par partir | Le modèle aide les RH, ne décide pas ; actions collectives, pas de ciblage individuel |
+| **Limites des données** | Jeu de données | Données 2015-2016 et générées (pas de vrais employés) | Conclusions présentées comme des pistes, pas des certitudes |
+
+### Audit d'équité
+Le modèle n'a pas vu l'âge, le sexe ni le statut marital. Traite-t-il quand même certains groupes différemment ? Pour avoir assez de monde par groupe, chaque employé est noté par un modèle qui ne l'a pas vu pendant l'apprentissage (validation croisée sur tout le jeu).
+
+Ce code réutilise les variables du notebook (à exécuter après la modélisation).
+
+```python
+from sklearn.model_selection import cross_val_predict
+
+prediction = pd.Series(cross_val_predict(regression, X, y, groups=groupes, cv=validation), index=df.index)
+tranches = pd.cut(df["Age"], [17, 29, 39, 49, 60], labels=["18-29", "30-39", "40-49", "50-60"])
+
+lignes = []
+for variable, valeurs in [("sexe", df["Gender"]), ("statut marital", df["MaritalStatus"]), ("âge", tranches)]:
+    for v in sorted(valeurs.unique()):
+        g_ = valeurs == v
+        vrai, pred = y[g_], prediction[g_]
+        lignes.append({"variable": variable, "groupe": v, "employés": groupes[g_].nunique(),
+                       "départs réels": vrai.mean(), "alertes": pred.mean(),
+                       "rappel": recall_score(vrai, pred), "précision": precision_score(vrai, pred),
+                       "fausses alertes": pred[vrai == 0].mean()})   # FP / (FP + VN)
+pd.DataFrame(lignes).round(2)
+```
+
+→ Le traitement n'est **pas** identique partout :
+- **Sexe** : rappel identique (69 %) et fausses alertes quasi égales.
+- **Statut marital** : les départs des mariés sont moins bien repérés (59 %, contre 74 % pour les célibataires et 78 % pour les divorcés).
+- **Âge** : les 18-29 ans reçoivent plus d'alertes (50 %) et de fausses alertes (39 %) ; chez les 50-60 ans, un départ sur deux est raté (rappel 51 %, fausses alertes 18 %).
+
+Les 18-29 ans partent réellement plus (28 %), ce qui explique une partie des alertes, pas toute la différence d'erreurs. L'âge pèse encore sur le résultat à travers d'autres variables : retirer une colonne ne rend pas le modèle neutre. Les RH doivent le savoir en lisant les scores, et l'audit est à refaire à chaque mise à jour.
+
+```python
+# Que gagnerait-on en donnant les variables sensibles au modèle ?
+from sklearn.base import clone
+
+X_avec = df.drop(columns=cible_et_id + redondantes)
+reg_avec = clone(regression)   # clone : même modèle et mêmes réglages, pas encore entraîné
+reg_avec.set_params(prep=preparation(True, num=numeriques + ["Age"], texte=nominales + ["Gender", "MaritalStatus"]))
+
+for nom, modele, entree in [("sans", regression, X), ("avec", reg_avec, X_avec)]:
+    auc = cross_val_score(modele, entree, y, groups=groupes, cv=validation, scoring="roc_auc").mean()
+    print(f"{nom} les variables sensibles : AUC {auc:.3f}")
+print("corrélation Age / TotalWorkingYears :", round(df["Age"].corr(df["TotalWorkingYears"]), 2))
+```
+
+→ Ajouter les 3 variables sensibles ne ferait gagner que 0,02 d'AUC (0,775 → 0,796). Ce gain est trop faible pour justifier qu'une personne soit signalée à cause de son âge ou de sa situation familiale : **on les laisse de côté**. La corrélation de 0,68 entre `Age` et `TotalWorkingYears` montre que l'âge reste en partie visible.
