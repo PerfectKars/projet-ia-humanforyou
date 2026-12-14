@@ -7,4 +7,4 @@ Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employ
 ## Dossiers
 
 - `data/` : les 3 CSV du sujet et `in_out_time.zip` (badgeuses). Le notebook décompresse le zip dans `data/badgeuses/` (ignoré par git).
-- `docs/` : `sujet.htm` (page du sujet), `notes_suivi.txt` (notes du suivi avec la prof), `questions_livrable1.md` (questions et réponses du premier point), `guide_ethique_UE.pdf` (base du livrable éthique).
+- `docs/` : `sujet.htm` (page du sujet), `notes_suivi.txt` (notes du suivi avec la prof), `questions_check_1.md` et `questions_check_2.md` (questions et réponses des points de suivi), `guide_ethique_UE.pdf` (base du livrable éthique).
