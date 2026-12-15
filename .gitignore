@@ -2,3 +2,4 @@ data/badgeuses/
 .ipynb_checkpoints/
 __pycache__/
 Workshop/
+.venv/
