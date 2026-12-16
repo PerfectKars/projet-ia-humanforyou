@@ -10,12 +10,14 @@ Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employ
 
 ```
 pip install -r requirements.txt
-# exécuter la cellule de sauvegarde à la fin du notebook (crée modele/modele_attrition.joblib)
+# exécuter la cellule de sauvegarde à la fin du notebook, ou : python -m src.entrainement
+# (crée modele/modele_attrition.joblib)
 streamlit run app.py
 ```
 
 ## Dossiers
 
+- `src/` : le code appelé par le notebook et par l'app. `donnees.py` (lecture, badgeuses, nettoyage sans apprentissage), `preparation.py` (variables retenues, découpage entraînement/test par groupe, transformation des colonnes dans un `Pipeline`), `modeles.py` (modèles, réglages, métriques, sauvegarde), `entrainement.py` (reconstruit le modèle sans le notebook). Le découpage est fait une seule fois et tout ce qui apprend sur les données est dans le `Pipeline`, donc ajusté sur l'entraînement seulement.
 - `modele/` : modèle sauvegardé par le notebook, lu par `app.py`.
 - `data/` : les 3 CSV du sujet et `in_out_time.zip` (badgeuses). Le notebook décompresse le zip dans `data/badgeuses/` (ignoré par git).
 - `docs/` : `sujet.htm` (page du sujet), `notes_suivi.txt` (notes du suivi avec la prof), `questions_check_1.md` et `questions_check_2.md` (questions et réponses des points de suivi), `guide_ethique_UE.pdf` (base du livrable éthique).
