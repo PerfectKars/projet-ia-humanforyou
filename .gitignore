@@ -3,3 +3,11 @@ data/badgeuses/
 __pycache__/
 Workshop/
 .venv/
+
+# Documents de travail, hors livrables
+docs/questions_check_1.md
+docs/questions_check_2.md
+docs/Pistes_bonus.md
+docs/notes_suivi.txt
+docs/sujet.htm
+docs/Livrable_Ethique_Groupe 6.docx
