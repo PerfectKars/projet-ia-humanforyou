@@ -8,12 +8,38 @@ Projet CESI A3 (Machine Learning) : comprendre et prédire le départ des employ
 
 `app.py` : score de risque de départ d'un employé (saisie à la main ou import CSV), avec les principales raisons.
 
-```
+Le modèle `modele/modele_attrition.joblib` est dans le dépôt : il n'y a rien à entraîner avant de lancer l'application. Il faut Python (3.11 ou plus conseillé) et git.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/PerfectKars/projet-ia-humanforyou.git
+cd projet-ia-humanforyou
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-# exécuter la cellule de sauvegarde à la fin du notebook, ou : python -m src.entrainement
-# (crée modele/modele_attrition.joblib)
 streamlit run app.py
 ```
+
+### Linux et macOS
+
+```bash
+git clone https://github.com/PerfectKars/projet-ia-humanforyou.git
+cd projet-ia-humanforyou
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+L'application s'ouvre dans le navigateur sur http://localhost:8501 (à ouvrir à la main sinon).
+
+### En cas de problème
+
+- `python` introuvable sous Windows : essayer `py`, et cocher « Add Python to PATH » à l'installation de Python.
+- Erreur « l'exécution de scripts est désactivée » sur `Activate.ps1` : taper `Set-ExecutionPolicy -Scope Process RemoteSigned`, ou utiliser l'invite de commandes avec `.venv\Scripts\activate.bat`.
+- « Modèle introuvable » : recréer le fichier avec `python -m src.entrainement`.
+- Le modèle ne se charge pas : la version de `scikit-learn` doit être celle de `requirements.txt` (1.9.1). Ne pas l'installer à part.
 
 ## Dossiers
 
