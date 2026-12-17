@@ -20,4 +20,5 @@ streamlit run app.py
 - `src/` : le code appelé par le notebook et par l'app. `donnees.py` (lecture, badgeuses, nettoyage sans apprentissage), `preparation.py` (variables retenues, découpage entraînement/test par groupe, transformation des colonnes dans un `Pipeline`), `modeles.py` (modèles, réglages, métriques, sauvegarde), `entrainement.py` (reconstruit le modèle sans le notebook). Le découpage est fait une seule fois et tout ce qui apprend sur les données est dans le `Pipeline`, donc ajusté sur l'entraînement seulement.
 - `modele/` : modèle sauvegardé par le notebook, lu par `app.py`.
 - `data/` : les 3 CSV du sujet et `in_out_time.zip` (badgeuses). Le notebook décompresse le zip dans `data/badgeuses/` (ignoré par git).
-- `docs/` : `sujet.htm` (page du sujet), `notes_suivi.txt` (notes du suivi avec la prof), `questions_check_1.md` et `questions_check_2.md` (questions et réponses des points de suivi), `guide_ethique_UE.pdf` (base du livrable éthique).
+- `docs/` : guides de référence sur l’éthique de l’IA (Union européenne et Inde).
+- `livrables/` : les livrables en PDF, et leurs sources Word dans `livrables/sources/`.

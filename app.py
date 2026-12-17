@@ -64,6 +64,9 @@ LIBELLES = {
     "BusinessTravel": "Fréquence des déplacements",
 }
 CATEGORIES = {"Department": "Département", "EducationField": "Domaine d'études", "JobRole": "Poste"}
+# valeurs les plus fréquentes des données (mode), pour les cases de texte vides d'un CSV
+MODES = {"BusinessTravel": "Travel_Rarely", "Department": "Research & Development",
+         "EducationField": "Life Sciences", "JobRole": "Sales Executive"}
 
 
 def libelle(nom):
@@ -211,6 +214,11 @@ with onglet_csv:
         if manquantes:
             st.error("Colonnes manquantes : " + ", ".join(manquantes))
         else:
+            # relevé avant remplissage, pour dire ce qui a été complété sur chaque ligne
+            completees = donnees[colonnes].isna().apply(
+                lambda l: ", ".join(CATEGORIES.get(c, libelle(c)) for c in l[l].index), axis=1)
+            # texte vide : mode ; les nombres vides sont remplacés par la médiane dans le modèle
+            donnees = donnees.fillna(MODES)
             with st.spinner("Calcul des scores en cours…"):
                 time.sleep(0.8)
                 scores, hausse, _ = evaluer(donnees)
@@ -219,11 +227,15 @@ with onglet_csv:
                 "score": scores.round(2),
                 "niveau": [niveau(s) for s in scores],
                 "raisons principales": hausse.apply(lambda l: ", ".join(n for n, _ in l)),
+                "valeurs complétées": completees,
             }).sort_values("score", ascending=False)
             hors = int(sum(((donnees[c] < lo) | (donnees[c] > hi)).any() for c, (lo, hi) in bornes.items()))
             if hors:
                 st.warning(f"{hors} colonne(s) contiennent des valeurs hors de la plage vue à l'entraînement : "
                            "les scores de ces lignes sont moins fiables.")
+            if completees.any():
+                st.info(f"{(completees != '').sum()} ligne(s) avaient des cases vides, complétées par la médiane "
+                        "(nombres) ou la valeur la plus fréquente (texte) : leurs scores sont moins fiables.")
             st.metric("Employés en alerte", f"{(resultat['score'] >= seuil).sum()} sur {len(resultat)}")
             st.dataframe(resultat, hide_index=True, use_container_width=True)
             st.download_button("Télécharger les résultats", resultat.to_csv(index=False).encode("utf-8"),
