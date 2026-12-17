@@ -1,0 +1,5 @@
+EmployeeID,BusinessTravel,Department,DistanceFromHome,Education,EducationField,JobLevel,JobRole,MonthlyIncome,NumCompaniesWorked,PercentSalaryHike,StockOptionLevel,TotalWorkingYears,TrainingTimesLastYear,YearsAtCompany,YearsSinceLastPromotion,YearsWithCurrManager,JobInvolvement,PerformanceRating,EnvironmentSatisfaction,JobSatisfaction,WorkLifeBalance,jours_plus_8h,jours_absents
+5001,Travel_Rarely,Research & Development,8,3,Life Sciences,1,Laboratory Technician,42000,1,,0,3,,0,0,0,,,,,,,
+5002,Travel_Frequently,Sales,12,3,Marketing,2,Sales Executive,48000,4,12,0,5,2,2,1,0,3,3,1,2,2,215,9
+5003,Travel_Rarely,Research & Development,5,4,Medical,2,Research Scientist,52000,1,14,1,9,3,6,1,4,3,3,3,3,3,190,12
+5004,Non-Travel,Research & Development,4,4,Life Sciences,3,Manufacturing Director,95000,1,15,1,18,3,12,2,9,3,3,4,4,3,4,13
